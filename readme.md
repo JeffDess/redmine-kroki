@@ -20,7 +20,7 @@ there are no files to deal with!
 
 ## Prerequisites
 
-* A Redmine installation (v5 or v6, untested with earlier versions)
+* A Redmine installation (v5 to v7, untested with earlier versions)
 * A Kroki server with optional services (Mermaid, BPML, Excalidraw and
   Diagrams.net)
 
@@ -74,7 +74,7 @@ this section if you aren't using any.
   made with [Redmine Theme Changer](https://github.com/haru/redmine_theme_changer)
   in mind. Enter theme names separated by a single spaces (same as in the path
   `redmine/public/themes/...` in Redmine <= 5 or `redmine/themes/...` in
-  Redmine 6).
+  Redmine 6+).
   Default: `dark-theme redmine-theme-dark`
 
 <details>
@@ -249,9 +249,10 @@ other task will be available.
 1. Clone this repository
 2. Enter the dev shell with `nix develop` (or `direnv allow` for automatic shell)
 3. Execute `lets run`
-4. Open Redmine with `lets browse 5` or `lets browse 6`, or visit:
+4. Open Redmine with `lets browse 5`, `lets browse 6`, `lets browse 7` or visit:
    * Redmine 5: <http://localhost:8085>
    * Redmine 6: <http://localhost:8086>
+   * Redmine 7: <http://localhost:8087>
 
 Run `lets --help` to list every task. Each one is also reachable outside of the
 dev shell, such as in `nix run .#test`.
