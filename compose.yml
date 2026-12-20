@@ -32,6 +32,22 @@ services:
       - data-v6:/usr/src/redmine/sqlite/
     restart: on-failure:3
 
+  redmine7:
+    build:
+      context: .
+      args:
+        TAG: 7-alpine
+        THEME_PATH: /usr/src/redmine/themes
+    ports:
+      - 8087:3000
+    environment:
+      REDMINE_PLUGINS_MIGRATE: true
+    volumes:
+      - ./src:/usr/src/redmine/plugins/redmine_kroki/
+      - data-v7:/usr/src/redmine/sqlite/
+    restart: on-failure:3
+
 volumes:
   data-v5:
   data-v6:
+  data-v7:

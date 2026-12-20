@@ -10,7 +10,7 @@ in
   };
 
   run = mkTask {
-    description = "Start the development environment (Redmine 5 and 6)";
+    description = "Start the development environment (Redmine 5, 6 and 7)";
     runtimeInputs = docker;
     run = "docker compose up -d";
   };
@@ -25,8 +25,8 @@ in
     description = "Restart the Redmine containers";
     runtimeInputs = docker;
     run = ''
-      docker compose down redmine5 redmine6
-      docker compose up -d redmine5 redmine6
+      docker compose down redmine5 redmine6 redmine7
+      docker compose up -d redmine5 redmine6 redmine7
     '';
   };
 }
