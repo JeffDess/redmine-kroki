@@ -40,28 +40,28 @@ class RedmineKrokiHelperTest < ActionView::TestCase
   end
 
   test 'convert_diagram with no diagram content raises' do
-    error = assert_raises(RuntimeError, /Missing/) do
+    error = assert_raises(RuntimeError) do
       convert_diagram(url, 'mermaid', nil)
     end
     assert_match(/Request body must not be empty/, error.message)
   end
 
   test 'convert_diagram with empty diagram content raises' do
-    error = assert_raises(RuntimeError, /Missing/) do
+    error = assert_raises(RuntimeError) do
       convert_diagram(url, 'mermaid', '')
     end
     assert_match(/Request body must not be empty/, error.message)
   end
 
   test 'convert_diagram with no url raises' do
-    error = assert_raises(RuntimeError, /URL/) do
+    error = assert_raises(RuntimeError) do
       convert_diagram(nil, 'mermaid', 'flowchart LR;  a --> b')
     end
     assert_equal 'Missing Kroki URL', error.message
   end
 
   test 'convert_diagram with empty url raises' do
-    error = assert_raises(RuntimeError, /URL/) do
+    error = assert_raises(RuntimeError) do
       convert_diagram('', 'mermaid', 'flowchart LR;  a --> b')
     end
     assert_equal 'Missing Kroki URL', error.message
