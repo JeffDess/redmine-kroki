@@ -92,11 +92,22 @@ jobs:
       - name: Test
         run: REDMINE_VERSION=6 nix run .#test_ci
 
+  test-v7:
+    name: Test Redmine 7
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Nix
+        uses: ./.github/actions/setup-nix
+      - name: Test
+        run: REDMINE_VERSION=7 nix run .#test_ci
+
   release:
     name: Release
     runs-on: ubuntu-latest
     if: github.ref_type == 'tag'
-    needs: [lint, flake-check, commit-messages, test-v5, test-v6]
+    needs: [lint, flake-check, commit-messages, test-v5, test-v6, test-v7]
 
     steps:
       - name: Checkout
