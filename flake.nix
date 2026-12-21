@@ -8,9 +8,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     lets = {
-      url = "github:JeffDess/lets?ref=v0.4.0";
+      url = "github:JeffDess/lets?ref=v0.4.1";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.pre-commit-hooks.follows = "git-hooks";
     };
   };
 
