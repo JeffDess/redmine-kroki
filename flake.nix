@@ -24,7 +24,7 @@
     }:
     let
       # NOTE: Bumped by `lets version` along with version in src/init.rb
-      version = "0.5.1";
+      version = "0.6.0";
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       letsFlake = lets.lib.mkFlake {
