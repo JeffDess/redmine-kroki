@@ -3,12 +3,12 @@
 require_relative '../../lib/kroki_block_indentation'
 require_relative '../../lib/mermaid_icon_patterns'
 
-PLUGIN_OPTIONS = %i[max_width max_height].freeze
-
 # Utility functions for the Redmine-Kroki plugin
 module RedmineKrokiHelper
   require 'net/http'
   require 'uri'
+
+  PLUGIN_OPTIONS = %i[max_width max_height].freeze
 
   def convert_diagram(kroki_url, diagram_type, diagram_content, diagram_options = nil)
     raise l('errors.missing_diagram_type') if diagram_type.nil? || diagram_type.empty?
@@ -74,7 +74,7 @@ module RedmineKrokiHelper
     when 'nomnoml'
       diagram_content.tr("\r", "\n")
     when 'mermaid'
-      MERMAID_SHAPE_ICON_PATTERNS.reduce(diagram_content) do |result, pattern|
+      MermaidIconPatterns::PATTERNS.reduce(diagram_content) do |result, pattern|
         result.gsub(pattern[:regex], pattern[:replacement])
       end
     else
@@ -110,7 +110,7 @@ module RedmineKrokiHelper
 
   def get_setting_or_default(setting)
     Setting.plugin_redmine_kroki[:"#{setting}"] ||
-             Redmine::Plugin.find(:redmine_kroki).settings[:default][setting]
+      Redmine::Plugin.find(:redmine_kroki).settings[:default][setting]
   end
 
   def only_digits?(value)

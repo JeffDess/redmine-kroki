@@ -86,5 +86,3 @@ module MermaidIconPatterns
   }
   ].freeze
 end
-
-MERMAID_SHAPE_ICON_PATTERNS = MermaidIconPatterns::PATTERNS
