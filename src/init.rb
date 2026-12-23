@@ -28,13 +28,13 @@ Redmine::Plugin.register :redmine_kroki do
          "{{kroki(mermaid, theme=dark)\nflowchart LR\n  Hello --> World\n}}"
     macro :kroki do |_obj, args, text|
       extend RedmineKrokiHelper
-      kroki_url = Setting.plugin_redmine_kroki[:kroki_url]
+      kroki_url = Setting.plugin_redmine_kroki['kroki_url']
       diagram_type = args.shift
       diagram_options = parse_macro_options(args)
       diagram = convert_diagram(kroki_url, diagram_type, text, diagram_options)
       css = css_class(
-        Setting.plugin_redmine_kroki[:force_dark],
-        Setting.plugin_redmine_kroki[:dark_themes],
+        Setting.plugin_redmine_kroki['force_dark'],
+        Setting.plugin_redmine_kroki['dark_themes'],
         get_user_theme(User.current)
       )
       res = wrap_diagram(diagram, css, diagram_options, diagram_type)
