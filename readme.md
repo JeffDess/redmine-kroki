@@ -257,6 +257,9 @@ other task will be available.
 Run `lets --help` to list every task. Each one is also reachable outside of the
 dev shell, such as in `nix run .#test`.
 
+Plugin changes are hot reloaded. Run `lets build` and `lets restart` only after
+changing the `Dockerfile`, `additional_environment.rb` or a `Gemfile`.
+
 ### Tests
 
 * Tests can be run with `lets test`.

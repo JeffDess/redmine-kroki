@@ -11,6 +11,7 @@ services:
     ports:
       - 8085:3000
     environment:
+      RAILS_ENV: development
       REDMINE_PLUGINS_MIGRATE: true
     volumes:
       - ./src:/usr/src/redmine/plugins/redmine_kroki/
@@ -26,6 +27,7 @@ services:
     ports:
       - 8086:3000
     environment:
+      RAILS_ENV: development
       REDMINE_PLUGINS_MIGRATE: true
     volumes:
       - ./src:/usr/src/redmine/plugins/redmine_kroki/
@@ -41,6 +43,7 @@ services:
     ports:
       - 8087:3000
     environment:
+      RAILS_ENV: development
       REDMINE_PLUGINS_MIGRATE: true
     volumes:
       - ./src:/usr/src/redmine/plugins/redmine_kroki/
